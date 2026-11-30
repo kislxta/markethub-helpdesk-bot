@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MarketHub Support — Telegram helpdesk bot with an operator desk · case study</title>
+<meta name="robots" content="noindex, follow">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(60rem 40rem at 20% 0%,#fff,#EAF3FC 60%,#DCEBFA);color:#10263D;font:17px/1.55 "Segoe UI",system-ui,sans-serif}
+main{padding:2rem;width:min(30rem,100%);box-sizing:border-box;text-align:center}
+img{width:84px;height:84px;margin:0 auto}
+h1{font-size:2.3rem;line-height:1.1;margin:.6rem 0 .3rem;font-weight:800}
+h1 i{font-style:normal;color:#2A8BE6}
+p{margin:0 0 1.6rem;color:#4A6580}
+a{display:block;margin:.7rem 0;padding:.95rem 1.2rem;background:#fff;border-radius:18px;color:#10263D;text-decoration:none;font-weight:700;box-shadow:0 6px 20px rgba(42,120,214,.12)}
+a:hover,a:focus-visible,a.is-suggested{background:#2A8BE6;color:#fff}
+small{display:block;font-weight:400;opacity:.8}
+</style>
+</head>
+<body>
+<main>
+<img src="assets/favicon.svg" alt="">
+<h1>Market<i>Hub</i> Support</h1>
+<p>Telegram helpdesk bot + operator desk · Telegram-бот підтримки + панель оператора · Telegram-бот поддержки + панель оператора</p>
+<a href="en/" hreflang="en" lang="en" data-lang="en">English<small>Case study in English</small></a><a href="uk/" hreflang="uk" lang="uk" data-lang="uk">Українська<small>Кейс українською</small></a><a href="ru/" hreflang="ru" lang="ru" data-lang="ru">Русский<small>Кейс на русском</small></a>
+</main>
+<script>
+(function(){var s=null;try{s=localStorage.getItem("mh-lang")}catch(e){}
+var l=s||(navigator.language||"en").slice(0,2).toLowerCase();if(l!=="uk"&&l!=="ru")l="en";
+var a=document.querySelector('a[data-lang="'+l+'"]');if(a)a.classList.add("is-suggested");
+document.querySelectorAll("a[data-lang]").forEach(function(x){x.addEventListener("click",function(){try{localStorage.setItem("mh-lang",x.dataset.lang)}catch(e){}})});})();
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kislxta.github.io/markethub-helpdesk-bot/sitemap.xml
