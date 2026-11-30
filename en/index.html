@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MarketHub Support — Telegram helpdesk bot with an operator desk · Case study</title>
+<meta name="description" content="Case study: a Telegram support bot for an online marketplace. Answers from the help center (with optional AI), tickets with auto-assignment to free operators, a live web desk, ratings, metrics and an Excel export. Three languages.">
+<link rel="canonical" href="https://kislxta.github.io/markethub-helpdesk-bot/en/">
+<link rel="alternate" hreflang="en" href="https://kislxta.github.io/markethub-helpdesk-bot/en/">
+<link rel="alternate" hreflang="uk" href="https://kislxta.github.io/markethub-helpdesk-bot/uk/">
+<link rel="alternate" hreflang="ru" href="https://kislxta.github.io/markethub-helpdesk-bot/ru/">
+<link rel="alternate" hreflang="x-default" href="https://kislxta.github.io/markethub-helpdesk-bot/en/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MarketHub Support — Telegram helpdesk bot with an operator desk · Case study">
+<meta property="og:description" content="Case study: a Telegram support bot for an online marketplace. Answers from the help center (with optional AI), tickets with auto-assignment to free operators, a live web desk, ratings, metrics and an Excel export. Three languages.">
+<meta property="og:url" content="https://kislxta.github.io/markethub-helpdesk-bot/en/">
+<meta property="og:image" content="https://kislxta.github.io/markethub-helpdesk-bot/assets/media/en/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#EAF3FC">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+<header class="header">
+  <div class="wrap header__row">
+    <a class="logo" href="./" aria-label="MarketHub Support"><img src="../assets/favicon.svg" width="36" height="36" alt=""><span>Market<i>Hub</i> <small>Support</small></span></a>
+    <nav class="nav"><ul><li><a href="#task">Task</a></li><li><a href="#solution">Solution</a></li><li><a href="#demo">Demo</a></li><li><a href="#flow">How it works</a></li><li><a href="#architecture">Architecture</a></li><li><a href="#result">Result</a></li></ul></nav>
+    <nav class="langs" aria-label="Page language"><a href="../en/" hreflang="en" lang="en" aria-current="page" data-lang="en">EN</a><a href="../uk/" hreflang="uk" lang="uk" data-lang="uk">UK</a><a href="../ru/" hreflang="ru" lang="ru" data-lang="ru">RU</a></nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow">Case study · Python · aiogram 3 · FastAPI</p>
+        <h1>Customer support in Telegram: instant answers, tickets for operators</h1>
+        <p class="lead">The bot answers common questions from the help center at once, and AI can phrase the answer if you want. Anything else becomes a ticket for a free operator in the web desk. The operator replies from the browser while the customer stays in Telegram, and the manager sees ratings and metrics and exports them to Excel.</p>
+        <div class="cta">
+          <a class="btn btn--primary" href="#demo">▶ Watch the demo</a>
+          <a class="btn btn--ghost" href="#flow">How a request flows</a>
+          <a class="btn btn--contact" href="https://www.upwork.com/freelancers/~0134814cbc7f4d87c8" target="_blank" rel="noopener">Contact me to order ↗</a>
+        </div>
+        <dl class="facts"><div><dt>3</dt><dd>languages: EN, UK, RU</dd></div><div><dt>1</dt><dd>ticket per operator at a time</dd></div><div><dt>4</dt><dd>AI providers, or none at all</dd></div><div><dt>135</dt><dd>automated tests</dd></div></dl>
+      </div>
+      <figure class="hero__media">
+        <div class="device">
+          <video class="hero__video" src="../assets/media/en/hero-loop.mp4" poster="../assets/media/en/hero-poster.webp" width="720" height="900"
+            autoplay muted loop playsinline preload="metadata" controlslist="nodownload" disablepictureinpicture aria-label="Short loop from the demo video: a new ticket is auto-assigned to a free operator"></video>
+        </div>
+        <figcaption class="badge">Demo project: MarketHub and its customers are fictional</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="task" aria-labelledby="task-title">
+    <div class="wrap split">
+      <div>
+        <h2 id="task-title"><span class="num">1</span>Task</h2>
+        <p class="lead">MarketHub is an online marketplace. Most support questions repeat (delivery, returns, payment), while the rest got lost between operators, and the manager could not see how fast and how well customers were helped.</p>
+      </div>
+      <ul class="checks"><li>Answer typical questions at once, at any hour, in the customer’s language.</li><li>Pass everything else to a person without losing it: one queue, oldest first, reopened requests with priority.</li><li>Give each operator one ticket at a time and move on to the next free one automatically.</li><li>Let operators work in a browser with history, templates, files and voice messages, without sharing personal accounts.</li><li>Show the order status by its number, no operator needed.</li><li>Collect ratings and tell the admin about bad ones at once.</li><li>Give the manager metrics and an Excel export.</li><li>Work in English, Ukrainian and Russian.</li></ul>
+    </div>
+  </section>
+
+  <section class="section" id="solution" aria-labelledby="solution-title">
+    <div class="wrap">
+      <h2 id="solution-title"><span class="num">2</span>Solution</h2>
+      <p class="lead narrow">A Telegram bot and a web desk in one Python process. The logic lives in a core that knows nothing about Telegram or the web, so another messenger can plug into the same queue.</p>
+      <div class="features"><article class="feature"><span class="feature__icon" aria-hidden="true">🔎</span><h3>Help center search</h3><p>27 articles in three languages. The search understands word forms and typos and gives rare words more weight. When the match is weak, the bot does not guess: it offers an operator.</p></article><article class="feature"><span class="feature__icon" aria-hidden="true">✨</span><h3>AI on a short leash</h3><p>Claude, OpenAI, Gemini or a local Ollama model phrases the answer, but only from the article found. Instructions hidden in a customer’s message are ignored, and a test checks it. Without a key, the bot sends the article itself.</p></article><article class="feature"><span class="feature__icon" aria-hidden="true">🎫</span><h3>Tickets and queue</h3><p>One ticket per operator, oldest first, reopened ones with priority. If an operator does not open a new ticket within 2 minutes, it moves on and the operator is put on a break.</p></article><article class="feature"><span class="feature__icon" aria-hidden="true">🖥️</span><h3>Operator desk</h3><p>Live over WebSocket: a sound, a browser notification and a tab counter. A template goes into the reply box and is sent only after editing. Photos, files, voice messages and video notes open right in the desk.</p></article><article class="feature"><span class="feature__icon" aria-hidden="true">☕</span><h3>Operator statuses</h3><p>Online, Break, Offline. A switch during a ticket takes effect after the reply, so no customer is left halfway. «Waiting for customer» frees the operator for the next ticket.</p></article><article class="feature"><span class="feature__icon" aria-hidden="true">📊</span><h3>Admin panel</h3><p>First response, resolution time, ratings, the share solved by the bot, the load per operator and the questions missing from the help center. Excel export, low-rating alerts, FAQ, templates and settings.</p></article></div>
+      <h3 class="sub">Screens</h3>
+      <p class="muted">Scenes from the demo video with fictional data. Click a screen to enlarge it.</p>
+      <ul class="shots"><li><button class="shot" type="button" data-full="../assets/media/en/01-faq.webp" data-caption="An answer from the help center in seconds" aria-label="Enlarge: An answer from the help center in seconds"><img src="../assets/media/en/01-faq-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="An answer from the help center in seconds"></button><p>An answer from the help center in seconds</p></li><li><button class="shot" type="button" data-full="../assets/media/en/02-ticket-assigned.webp" data-caption="Not in the help center: a ticket, auto-assigned to a free operator" aria-label="Enlarge: Not in the help center: a ticket, auto-assigned to a free operator"><img src="../assets/media/en/02-ticket-assigned-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="Not in the help center: a ticket, auto-assigned to a free operator"></button><p>Not in the help center: a ticket, auto-assigned to a free operator</p></li><li><button class="shot" type="button" data-full="../assets/media/en/03-template.webp" data-caption="A template goes into the reply box, gets edited, then sent" aria-label="Enlarge: A template goes into the reply box, gets edited, then sent"><img src="../assets/media/en/03-template-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="A template goes into the reply box, gets edited, then sent"></button><p>A template goes into the reply box, gets edited, then sent</p></li><li><button class="shot" type="button" data-full="../assets/media/en/04-next-operator.webp" data-caption="The next ticket goes to the next free operator" aria-label="Enlarge: The next ticket goes to the next free operator"><img src="../assets/media/en/04-next-operator-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="The next ticket goes to the next free operator"></button><p>The next ticket goes to the next free operator</p></li><li><button class="shot" type="button" data-full="../assets/media/en/05-order-status.webp" data-caption="Order status by its number, no operator needed" aria-label="Enlarge: Order status by its number, no operator needed"><img src="../assets/media/en/05-order-status-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="Order status by its number, no operator needed"></button><p>Order status by its number, no operator needed</p></li><li><button class="shot" type="button" data-full="../assets/media/en/06-low-rating.webp" data-caption="A rating of 1–2 alerts the admin at once" aria-label="Enlarge: A rating of 1–2 alerts the admin at once"><img src="../assets/media/en/06-low-rating-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="A rating of 1–2 alerts the admin at once"></button><p>A rating of 1–2 alerts the admin at once</p></li><li><button class="shot" type="button" data-full="../assets/media/en/07-metrics.webp" data-caption="Support metrics and the .xlsx export" aria-label="Enlarge: Support metrics and the .xlsx export"><img src="../assets/media/en/07-metrics-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="Support metrics and the .xlsx export"></button><p>Support metrics and the .xlsx export</p></li><li><button class="shot" type="button" data-full="../assets/media/en/08-end-card.webp" data-caption="Telegram → help center + AI → queue → operator" aria-label="Enlarge: Telegram → help center + AI → queue → operator"><img src="../assets/media/en/08-end-card-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="Telegram → help center + AI → queue → operator"></button><p>Telegram → help center + AI → queue → operator</p></li></ul>
+      <h3 class="sub">The working interface</h3>
+      <p class="muted">Frames from a screencast of the running bot and desk (the dark Telegram theme). The tester’s personal data is blurred.</p>
+      <ul class="shots shots--real"><li><button class="shot shot--real" type="button" data-full="../assets/media/real/telegram-chat.webp" data-caption="The customer’s chat in Telegram" aria-label="Enlarge: The customer’s chat in Telegram"><img src="../assets/media/real/telegram-chat-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="The customer’s chat in Telegram"></button><p>The customer’s chat in Telegram</p></li><li><button class="shot shot--real" type="button" data-full="../assets/media/real/desk-operator.webp" data-caption="Operator desk: the ticket, the history and the article the bot found" aria-label="Enlarge: Operator desk: the ticket, the history and the article the bot found"><img src="../assets/media/real/desk-operator-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="Operator desk: the ticket, the history and the article the bot found"></button><p>Operator desk: the ticket, the history and the article the bot found</p></li><li><button class="shot shot--real" type="button" data-full="../assets/media/real/admin-metrics.webp" data-caption="Admin panel: metrics for two weeks" aria-label="Enlarge: Admin panel: metrics for two weeks"><img src="../assets/media/real/admin-metrics-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="Admin panel: metrics for two weeks"></button><p>Admin panel: metrics for two weeks</p></li><li><button class="shot shot--real" type="button" data-full="../assets/media/real/xlsx-export.webp" data-caption="The .xlsx export: summary, days, ratings, operators" aria-label="Enlarge: The .xlsx export: summary, days, ratings, operators"><img src="../assets/media/real/xlsx-export-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="The .xlsx export: summary, days, ratings, operators"></button><p>The .xlsx export: summary, days, ratings, operators</p></li></ul>
+    </div>
+  </section>
+
+  <section class="section" id="demo" aria-labelledby="demo-title">
+    <div class="wrap">
+      <h2 id="demo-title"><span class="num">▶</span>Demo video</h2>
+      <p class="lead narrow">50 seconds: two customer questions, two operators, a rating and the metrics. The animation is based on a screencast of the working bot.</p>
+      <div class="player">
+        <video controls controlslist="nodownload noplaybackrate" disablepictureinpicture preload="none" playsinline poster="../assets/media/en/poster.webp" width="1920" height="1080" aria-label="Demo video of the MarketHub support bot, 16:9">
+          <source src="../assets/media/en/promo-16x9.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="flow" aria-labelledby="flow-title">
+    <div class="wrap">
+      <h2 id="flow-title"><span class="num">3</span>How a request flows</h2>
+      <p class="lead narrow">Customer → bot → help center or AI → queue → operator. Every step is saved in the database first.</p>
+      <ol class="flow"><li><span class="flow__icon" aria-hidden="true">🙋</span><h3>Customer</h3><p>Writes to the bot in Telegram: a question, a photo, a voice message or an order number.</p></li><li><span class="flow__icon" aria-hidden="true">🔎</span><h3>Help center</h3><p>A search across the articles in the customer’s language. A confident match gets an answer with «Helped» and «Call an operator».</p></li><li><span class="flow__icon" aria-hidden="true">✨</span><h3>AI, if enabled</h3><p>Turns the article into a reply. Switched off, no key or an error: the bot sends the article text.</p></li><li><span class="flow__icon" aria-hidden="true">📥</span><h3>Queue</h3><p>No answer means a ticket. Oldest first, reopened and returning tickets with priority.</p></li><li><span class="flow__icon" aria-hidden="true">🧑‍💻</span><h3>Operator</h3><p>Gets one ticket at a time in the web desk and replies under an alias. The customer reads it in Telegram.</p></li><li><span class="flow__icon" aria-hidden="true">⭐</span><h3>Rating</h3><p>After closing: 1 to 5. A 1 or 2 goes to the admin, and «I still have questions» reopens the ticket with priority.</p></li></ol>
+    </div>
+  </section>
+
+  <section class="section" id="architecture" aria-labelledby="arch-title">
+    <div class="wrap">
+      <h2 id="arch-title"><span class="num">4</span>Architecture</h2>
+      <p class="lead narrow">Telegram and the web desk are only adapters. Tickets, the queue, statuses, search, AI and access rules live in the core, so another messenger plugs into the same queue.</p>
+      <div class="arch">
+        <div class="arch__col"><div class="node node--tg"><strong>Telegram</strong><span>customers</span></div><div class="node node--web"><strong>Browser</strong><span>operators and the admin</span></div></div>
+        <div class="arrow" aria-hidden="true"></div>
+        <div class="arch__col"><div class="node "><strong>Telegram adapter</strong><span>aiogram 3: menu, files with limits, ticket chat, ratings</span></div><div class="node "><strong>Web desk</strong><span>FastAPI + WebSocket: workplace, admin panel, sign-in</span></div><div class="node "><strong>Scheduler</strong><span>APScheduler: ticket timeouts, auto-close after 24 h, data retention</span></div><div class="node node--next"><strong>Another messenger</strong><span>a new channel adapter, the same core</span></div></div>
+        <div class="arrow" aria-hidden="true"></div>
+        <div class="arch__col"><div class="node node--core"><strong>Core</strong>
+          <em>no aiogram or FastAPI imports</em><ul><li>help center search</li><li>AI guard</li><li>tickets</li><li>queue</li><li>operator statuses</li><li>ratings</li><li>metrics</li><li>translations</li></ul></div></div>
+        <div class="arrow" aria-hidden="true"></div>
+        <div class="arch__col arch__col--two"><div class="node node--db"><strong>SQLite / PostgreSQL</strong><span>tickets, messages, files, history, settings · Alembic migrations</span></div><div class="node node--llm"><strong>AI provider</strong><span>Claude, OpenAI, Gemini, Ollama, or switched off</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="security" aria-labelledby="sec-title">
+    <div class="wrap split">
+      <div>
+        <h2 id="sec-title"><span class="num">5</span>Security and data</h2>
+        <p class="lead"><a href="../privacy/#en">Privacy policy →</a></p>
+      </div>
+      <ul class="checks checks--lock"><li>Operator passwords are hashed with argon2, sessions expire, and every form carries a CSRF token.</li><li>The desk listens on 127.0.0.1 only, and files are served only to signed-in operators.</li><li>Customer text is escaped everywhere and goes to the AI between delimiters, as data and never as instructions.</li><li>Operators see the customer’s name and language, not the Telegram ID, and answer under an alias.</li><li>Every database query goes through SQLAlchemy with parameters, and a test checks that no raw SQL is built from input.</li><li>Customer data is deleted automatically after 365 days without messages, and the admin can delete it on request.</li><li>Up to 8 files of up to 10 MB each. The token and the keys stay in .env and never appear in logs.</li></ul>
+    </div>
+  </section>
+
+  <section class="section" id="result" aria-labelledby="result-title">
+    <div class="wrap">
+      <h2 id="result-title"><span class="num">6</span>Result</h2>
+      <p class="lead narrow">Typical questions are answered without a person. Everything else gets a number, a responsible operator and a rating, and the manager sees it all in one panel.</p>
+      <dl class="stats"><div class="stat"><dt>2 min</dt><dd>to open a new ticket, otherwise it goes to the next free operator</dd></div><div class="stat"><dt>1</dt><dd>ticket per operator: nobody is overloaded, nothing waits unnoticed</dd></div><div class="stat"><dt>135</dt><dd>automated tests: search, AI guard, queue, statuses, access</dd></div><div class="stat"><dt>0 keys</dt><dd>needed to start: without AI the bot sends the article itself</dd></div></dl>
+      <h3 class="sub">Stack</h3>
+      <ul class="chips"><li>Python 3.12</li><li>aiogram 3</li><li>FastAPI</li><li>WebSocket</li><li>SQLAlchemy 2 (async)</li><li>SQLite / PostgreSQL</li><li>Alembic</li><li>APScheduler</li><li>Claude · OpenAI · Gemini · Ollama</li><li>rapidfuzz + pymorphy3</li><li>openpyxl</li><li>argon2</li><li>pytest</li><li>Telegram Bot API</li></ul>
+      <div class="order">
+        <div><h3>Need support like this for your shop or service?</h3><p>A bot with a help center, tickets and an operator desk: for online shops, delivery services, SaaS or any business that answers customers in Telegram.</p></div>
+        <a class="btn btn--primary" href="https://www.upwork.com/freelancers/~0134814cbc7f4d87c8" target="_blank" rel="noopener">Contact me to order ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__row">
+    <p>Demo project for a portfolio. MarketHub, its customers, orders and operators are fictional.</p>
+    <div class="footer__links"><a href="../privacy/#en">Privacy policy</a><nav class="langs" aria-label="Page language"><a href="../en/" hreflang="en" lang="en" aria-current="page" data-lang="en">EN</a><a href="../uk/" hreflang="uk" lang="uk" data-lang="uk">UK</a><a href="../ru/" hreflang="ru" lang="ru" data-lang="ru">RU</a></nav></div>
+  </div>
+</footer>
+
+<dialog class="lightbox" aria-label="Screens">
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="lb-btn lb-close" type="button" data-lb="close" aria-label="Close">×</button>
+  <button class="lb-btn lb-prev" type="button" data-lb="prev" aria-label="Previous screen">‹</button>
+  <button class="lb-btn lb-next" type="button" data-lb="next" aria-label="Next screen">›</button>
+</dialog>
+</body>
+</html>
