@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MarketHub Support — Telegram-бот поддержки с панелью оператора · Кейс</title>
+<meta name="description" content="Кейс: Telegram-бот поддержки для онлайн-маркетплейса. Ответы из справки (с нейросетью по желанию), тикеты с автоназначением свободным операторам, живая веб-панель, оценки, метрики и выгрузка в Excel. Три языка.">
+<link rel="canonical" href="https://kislxta.github.io/markethub-helpdesk-bot/ru/">
+<link rel="alternate" hreflang="en" href="https://kislxta.github.io/markethub-helpdesk-bot/en/">
+<link rel="alternate" hreflang="uk" href="https://kislxta.github.io/markethub-helpdesk-bot/uk/">
+<link rel="alternate" hreflang="ru" href="https://kislxta.github.io/markethub-helpdesk-bot/ru/">
+<link rel="alternate" hreflang="x-default" href="https://kislxta.github.io/markethub-helpdesk-bot/en/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MarketHub Support — Telegram-бот поддержки с панелью оператора · Кейс">
+<meta property="og:description" content="Кейс: Telegram-бот поддержки для онлайн-маркетплейса. Ответы из справки (с нейросетью по желанию), тикеты с автоназначением свободным операторам, живая веб-панель, оценки, метрики и выгрузка в Excel. Три языка.">
+<meta property="og:url" content="https://kislxta.github.io/markethub-helpdesk-bot/ru/">
+<meta property="og:image" content="https://kislxta.github.io/markethub-helpdesk-bot/assets/media/ru/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#EAF3FC">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержанию</a>
+<div class="bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+<header class="header">
+  <div class="wrap header__row">
+    <a class="logo" href="./" aria-label="MarketHub Support"><img src="../assets/favicon.svg" width="36" height="36" alt=""><span>Market<i>Hub</i> <small>Support</small></span></a>
+    <nav class="nav"><ul><li><a href="#task">Задача</a></li><li><a href="#solution">Решение</a></li><li><a href="#demo">Демо</a></li><li><a href="#flow">Как это работает</a></li><li><a href="#architecture">Архитектура</a></li><li><a href="#result">Результат</a></li></ul></nav>
+    <nav class="langs" aria-label="Язык страницы"><a href="../en/" hreflang="en" lang="en" data-lang="en">EN</a><a href="../uk/" hreflang="uk" lang="uk" data-lang="uk">UK</a><a href="../ru/" hreflang="ru" lang="ru" aria-current="page" data-lang="ru">RU</a></nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow">Кейс · Python · aiogram 3 · FastAPI</p>
+        <h1>Поддержка клиентов в Telegram: мгновенные ответы и тикеты для операторов</h1>
+        <p class="lead">Бот сразу отвечает на типовые вопросы из справки, а нейросеть по желанию формулирует ответ. Всё остальное становится тикетом для свободного оператора в веб-панели. Оператор отвечает из браузера, клиент остаётся в Telegram, а руководитель видит оценки и метрики и выгружает их в Excel.</p>
+        <div class="cta">
+          <a class="btn btn--primary" href="#demo">▶ Смотреть демо</a>
+          <a class="btn btn--ghost" href="#flow">Путь обращения</a>
+          <a class="btn btn--contact" href="https://www.upwork.com/freelancers/~0134814cbc7f4d87c8" target="_blank" rel="noopener">Связаться для заказа ↗</a>
+        </div>
+        <dl class="facts"><div><dt>3</dt><dd>языка: EN, UK, RU</dd></div><div><dt>1</dt><dd>тикет на оператора одновременно</dd></div><div><dt>4</dt><dd>провайдера нейросетей или ни одного</dd></div><div><dt>135</dt><dd>автотестов</dd></div></dl>
+      </div>
+      <figure class="hero__media">
+        <div class="device">
+          <video class="hero__video" src="../assets/media/ru/hero-loop.mp4" poster="../assets/media/ru/hero-poster.webp" width="720" height="900"
+            autoplay muted loop playsinline preload="metadata" controlslist="nodownload" disablepictureinpicture aria-label="Короткий фрагмент демо-ролика: новый тикет автоматически получает свободный оператор"></video>
+        </div>
+        <figcaption class="badge">Демо-проект: MarketHub и его клиенты вымышлены</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="task" aria-labelledby="task-title">
+    <div class="wrap split">
+      <div>
+        <h2 id="task-title"><span class="num">1</span>Задача</h2>
+        <p class="lead">MarketHub — онлайн-маркетплейс. Большинство вопросов в поддержку повторяются (доставка, возврат, оплата), остальные терялись между операторами, а руководитель не видел, насколько быстро и хорошо помогают клиентам.</p>
+      </div>
+      <ul class="checks"><li>Сразу отвечать на типовые вопросы, круглосуточно и на языке клиента.</li><li>Всё остальное передавать человеку и ничего не терять: одна очередь, сначала самые старые, переоткрытые обращения с приоритетом.</li><li>Давать оператору один тикет за раз и автоматически переходить к следующему свободному.</li><li>Дать операторам работать в браузере с историей, шаблонами, файлами и голосовыми, не раздавая личные аккаунты.</li><li>Показывать статус заказа по номеру без оператора.</li><li>Собирать оценки и сразу сообщать админу о плохих.</li><li>Дать руководителю метрики и выгрузку в Excel.</li><li>Работать на английском, украинском и русском.</li></ul>
+    </div>
+  </section>
+
+  <section class="section" id="solution" aria-labelledby="solution-title">
+    <div class="wrap">
+      <h2 id="solution-title"><span class="num">2</span>Решение</h2>
+      <p class="lead narrow">Telegram-бот и веб-панель в одном процессе на Python. Логика живёт в ядре, которое ничего не знает ни о Telegram, ни о вебе, поэтому другой мессенджер подключается к той же очереди.</p>
+      <div class="features"><article class="feature"><span class="feature__icon" aria-hidden="true">🔎</span><h3>Поиск по справке</h3><p>27 статей на трёх языках. Поиск понимает словоформы и опечатки и даёт редким словам больший вес. Если совпадение слабое, бот не угадывает, а предлагает оператора.</p></article><article class="feature"><span class="feature__icon" aria-hidden="true">✨</span><h3>Нейросеть на коротком поводке</h3><p>Claude, OpenAI, Gemini или локальная модель Ollama формулирует ответ, но только из найденной статьи. Инструкции, спрятанные в сообщении клиента, игнорируются, и это проверяет тест. Без ключа бот отправляет саму статью.</p></article><article class="feature"><span class="feature__icon" aria-hidden="true">🎫</span><h3>Тикеты и очередь</h3><p>Один тикет на оператора, сначала самые старые, переоткрытые с приоритетом. Если оператор не открывает новый тикет 2 минуты, тикет уходит дальше, а оператор встаёт на перерыв.</p></article><article class="feature"><span class="feature__icon" aria-hidden="true">🖥️</span><h3>Панель оператора</h3><p>Живое обновление через WebSocket: звук, уведомление браузера и счётчик на вкладке. Шаблон вставляется в поле ответа и отправляется только после правки. Фото, файлы, голосовые и кружки открываются прямо в панели.</p></article><article class="feature"><span class="feature__icon" aria-hidden="true">☕</span><h3>Статусы операторов</h3><p>Онлайн, Перерыв, Офлайн. Переключение во время тикета срабатывает после ответа, поэтому ни один клиент не остаётся на полпути. «Ждёт клиента» освобождает оператора для следующего тикета.</p></article><article class="feature"><span class="feature__icon" aria-hidden="true">📊</span><h3>Админка</h3><p>Первый ответ, время решения, оценки, доля решённых ботом, нагрузка на операторов и вопросы, которых нет в справке. Выгрузка в Excel, сигналы о низких оценках, FAQ, шаблоны и настройки.</p></article></div>
+      <h3 class="sub">Экраны</h3>
+      <p class="muted">Сцены из демо-ролика с вымышленными данными. Нажмите на экран, чтобы увеличить.</p>
+      <ul class="shots"><li><button class="shot" type="button" data-full="../assets/media/ru/01-faq.webp" data-caption="Ответ из справки за секунды" aria-label="Увеличить: Ответ из справки за секунды"><img src="../assets/media/ru/01-faq-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="Ответ из справки за секунды"></button><p>Ответ из справки за секунды</p></li><li><button class="shot" type="button" data-full="../assets/media/ru/02-ticket-assigned.webp" data-caption="Нет в справке: тикет, автоматически назначенный свободному оператору" aria-label="Увеличить: Нет в справке: тикет, автоматически назначенный свободному оператору"><img src="../assets/media/ru/02-ticket-assigned-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="Нет в справке: тикет, автоматически назначенный свободному оператору"></button><p>Нет в справке: тикет, автоматически назначенный свободному оператору</p></li><li><button class="shot" type="button" data-full="../assets/media/ru/03-template.webp" data-caption="Шаблон вставляется в поле, правится и отправляется" aria-label="Увеличить: Шаблон вставляется в поле, правится и отправляется"><img src="../assets/media/ru/03-template-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="Шаблон вставляется в поле, правится и отправляется"></button><p>Шаблон вставляется в поле, правится и отправляется</p></li><li><button class="shot" type="button" data-full="../assets/media/ru/04-next-operator.webp" data-caption="Следующий тикет — следующему свободному оператору" aria-label="Увеличить: Следующий тикет — следующему свободному оператору"><img src="../assets/media/ru/04-next-operator-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="Следующий тикет — следующему свободному оператору"></button><p>Следующий тикет — следующему свободному оператору</p></li><li><button class="shot" type="button" data-full="../assets/media/ru/05-order-status.webp" data-caption="Статус заказа по номеру, без оператора" aria-label="Увеличить: Статус заказа по номеру, без оператора"><img src="../assets/media/ru/05-order-status-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="Статус заказа по номеру, без оператора"></button><p>Статус заказа по номеру, без оператора</p></li><li><button class="shot" type="button" data-full="../assets/media/ru/06-low-rating.webp" data-caption="Оценка 1–2 сразу приходит админу" aria-label="Увеличить: Оценка 1–2 сразу приходит админу"><img src="../assets/media/ru/06-low-rating-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="Оценка 1–2 сразу приходит админу"></button><p>Оценка 1–2 сразу приходит админу</p></li><li><button class="shot" type="button" data-full="../assets/media/ru/07-metrics.webp" data-caption="Метрики поддержки и выгрузка в .xlsx" aria-label="Увеличить: Метрики поддержки и выгрузка в .xlsx"><img src="../assets/media/ru/07-metrics-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="Метрики поддержки и выгрузка в .xlsx"></button><p>Метрики поддержки и выгрузка в .xlsx</p></li><li><button class="shot" type="button" data-full="../assets/media/ru/08-end-card.webp" data-caption="Telegram → справка + нейросеть → очередь → оператор" aria-label="Увеличить: Telegram → справка + нейросеть → очередь → оператор"><img src="../assets/media/ru/08-end-card-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="Telegram → справка + нейросеть → очередь → оператор"></button><p>Telegram → справка + нейросеть → очередь → оператор</p></li></ul>
+      <h3 class="sub">Рабочий интерфейс</h3>
+      <p class="muted">Кадры из записи экрана работающего бота и панели (тёмная тема Telegram). Личные данные тестировщика размыты.</p>
+      <ul class="shots shots--real"><li><button class="shot shot--real" type="button" data-full="../assets/media/real/telegram-chat.webp" data-caption="Чат клиента в Telegram" aria-label="Увеличить: Чат клиента в Telegram"><img src="../assets/media/real/telegram-chat-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="Чат клиента в Telegram"></button><p>Чат клиента в Telegram</p></li><li><button class="shot shot--real" type="button" data-full="../assets/media/real/desk-operator.webp" data-caption="Панель оператора: тикет, история и статья, которую нашёл бот" aria-label="Увеличить: Панель оператора: тикет, история и статья, которую нашёл бот"><img src="../assets/media/real/desk-operator-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="Панель оператора: тикет, история и статья, которую нашёл бот"></button><p>Панель оператора: тикет, история и статья, которую нашёл бот</p></li><li><button class="shot shot--real" type="button" data-full="../assets/media/real/admin-metrics.webp" data-caption="Админка: метрики за две недели" aria-label="Увеличить: Админка: метрики за две недели"><img src="../assets/media/real/admin-metrics-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="Админка: метрики за две недели"></button><p>Админка: метрики за две недели</p></li><li><button class="shot shot--real" type="button" data-full="../assets/media/real/xlsx-export.webp" data-caption="Выгрузка .xlsx: сводка, дни, оценки, операторы" aria-label="Увеличить: Выгрузка .xlsx: сводка, дни, оценки, операторы"><img src="../assets/media/real/xlsx-export-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="Выгрузка .xlsx: сводка, дни, оценки, операторы"></button><p>Выгрузка .xlsx: сводка, дни, оценки, операторы</p></li></ul>
+    </div>
+  </section>
+
+  <section class="section" id="demo" aria-labelledby="demo-title">
+    <div class="wrap">
+      <h2 id="demo-title"><span class="num">▶</span>Демо-ролик</h2>
+      <p class="lead narrow">50 секунд: два вопроса клиента, два оператора, оценка и метрики. Анимация сделана по записи экрана работающего бота.</p>
+      <div class="player">
+        <video controls controlslist="nodownload noplaybackrate" disablepictureinpicture preload="none" playsinline poster="../assets/media/ru/poster.webp" width="1920" height="1080" aria-label="Демо-ролик бота поддержки MarketHub, 16:9">
+          <source src="../assets/media/ru/promo-16x9.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="flow" aria-labelledby="flow-title">
+    <div class="wrap">
+      <h2 id="flow-title"><span class="num">3</span>Путь обращения</h2>
+      <p class="lead narrow">Клиент → бот → справка или нейросеть → очередь → оператор. Каждый шаг сначала сохраняется в базе.</p>
+      <ol class="flow"><li><span class="flow__icon" aria-hidden="true">🙋</span><h3>Клиент</h3><p>Пишет боту в Telegram: вопрос, фото, голосовое или номер заказа.</p></li><li><span class="flow__icon" aria-hidden="true">🔎</span><h3>Справка</h3><p>Поиск по статьям на языке клиента. Уверенное совпадение — ответ с кнопками «Помогло» и «Позвать оператора».</p></li><li><span class="flow__icon" aria-hidden="true">✨</span><h3>Нейросеть, если включена</h3><p>Превращает статью в ответ. Выключена, нет ключа или ошибка — бот отправляет текст статьи.</p></li><li><span class="flow__icon" aria-hidden="true">📥</span><h3>Очередь</h3><p>Нет ответа — есть тикет. Сначала самые старые, переоткрытые и вернувшиеся с приоритетом.</p></li><li><span class="flow__icon" aria-hidden="true">🧑‍💻</span><h3>Оператор</h3><p>Получает по одному тикету в веб-панели и отвечает под псевдонимом. Клиент читает ответ в Telegram.</p></li><li><span class="flow__icon" aria-hidden="true">⭐</span><h3>Оценка</h3><p>После закрытия: от 1 до 5. Оценка 1 или 2 приходит админу, а «Остались вопросы» переоткрывает тикет с приоритетом.</p></li></ol>
+    </div>
+  </section>
+
+  <section class="section" id="architecture" aria-labelledby="arch-title">
+    <div class="wrap">
+      <h2 id="arch-title"><span class="num">4</span>Архитектура</h2>
+      <p class="lead narrow">Telegram и веб-панель — только адаптеры. Тикеты, очередь, статусы, поиск, нейросеть и правила доступа живут в ядре, поэтому другой мессенджер подключается к той же очереди.</p>
+      <div class="arch">
+        <div class="arch__col"><div class="node node--tg"><strong>Telegram</strong><span>клиенты</span></div><div class="node node--web"><strong>Браузер</strong><span>операторы и админ</span></div></div>
+        <div class="arrow" aria-hidden="true"></div>
+        <div class="arch__col"><div class="node "><strong>Адаптер Telegram</strong><span>aiogram 3: меню, файлы с лимитами, чат тикета, оценки</span></div><div class="node "><strong>Веб-панель</strong><span>FastAPI + WebSocket: рабочее место, админка, вход</span></div><div class="node "><strong>Планировщик</strong><span>APScheduler: таймауты тикетов, автозакрытие через 24 ч, срок хранения данных</span></div><div class="node node--next"><strong>Другой мессенджер</strong><span>новый адаптер канала, то же ядро</span></div></div>
+        <div class="arrow" aria-hidden="true"></div>
+        <div class="arch__col"><div class="node node--core"><strong>Ядро</strong>
+          <em>без импортов aiogram и FastAPI</em><ul><li>поиск по справке</li><li>защита нейросети</li><li>тикеты</li><li>очередь</li><li>статусы операторов</li><li>оценки</li><li>метрики</li><li>переводы</li></ul></div></div>
+        <div class="arrow" aria-hidden="true"></div>
+        <div class="arch__col arch__col--two"><div class="node node--db"><strong>SQLite / PostgreSQL</strong><span>тикеты, сообщения, файлы, история, настройки · миграции Alembic</span></div><div class="node node--llm"><strong>Провайдер нейросети</strong><span>Claude, OpenAI, Gemini, Ollama или выключено</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="security" aria-labelledby="sec-title">
+    <div class="wrap split">
+      <div>
+        <h2 id="sec-title"><span class="num">5</span>Безопасность и данные</h2>
+        <p class="lead"><a href="../privacy/#ru">Политика конфиденциальности →</a></p>
+      </div>
+      <ul class="checks checks--lock"><li>Пароли операторов хранятся хэшем argon2, у сессий есть срок действия, в каждой форме есть CSRF-токен.</li><li>Панель слушает только 127.0.0.1, а файлы отдаются только операторам, которые вошли в систему.</li><li>Текст клиента экранируется везде и передаётся нейросети между разделителями как данные, а не как инструкции.</li><li>Операторы видят имя и язык клиента, но не его Telegram ID, и отвечают под псевдонимом.</li><li>Все запросы к базе идут через SQLAlchemy с параметрами, а тест проверяет, что сырой SQL из ввода не строится.</li><li>Данные клиента удаляются автоматически через 365 дней без сообщений, а админ может удалить их по запросу.</li><li>До 8 файлов по 10 МБ. Токен и ключи хранятся в .env и никогда не попадают в логи.</li></ul>
+    </div>
+  </section>
+
+  <section class="section" id="result" aria-labelledby="result-title">
+    <div class="wrap">
+      <h2 id="result-title"><span class="num">6</span>Результат</h2>
+      <p class="lead narrow">Типовые вопросы закрываются без человека. Всё остальное получает номер, ответственного оператора и оценку, а руководитель видит всё в одной панели.</p>
+      <dl class="stats"><div class="stat"><dt>2 мин</dt><dd>чтобы открыть новый тикет, иначе он уходит следующему свободному оператору</dd></div><div class="stat"><dt>1</dt><dd>тикет на оператора: никто не перегружен, ничего не ждёт незаметно</dd></div><div class="stat"><dt>135</dt><dd>автотестов: поиск, защита нейросети, очередь, статусы, доступ</dd></div><div class="stat"><dt>0 ключей</dt><dd>нужно для старта: без нейросети бот отправляет саму статью</dd></div></dl>
+      <h3 class="sub">Стек</h3>
+      <ul class="chips"><li>Python 3.12</li><li>aiogram 3</li><li>FastAPI</li><li>WebSocket</li><li>SQLAlchemy 2 (async)</li><li>SQLite / PostgreSQL</li><li>Alembic</li><li>APScheduler</li><li>Claude · OpenAI · Gemini · Ollama</li><li>rapidfuzz + pymorphy3</li><li>openpyxl</li><li>argon2</li><li>pytest</li><li>Telegram Bot API</li></ul>
+      <div class="order">
+        <div><h3>Нужна такая поддержка для вашего магазина или сервиса?</h3><p>Бот со справкой, тикетами и панелью оператора: для интернет-магазинов, служб доставки, SaaS или любого бизнеса, который отвечает клиентам в Telegram.</p></div>
+        <a class="btn btn--primary" href="https://www.upwork.com/freelancers/~0134814cbc7f4d87c8" target="_blank" rel="noopener">Связаться для заказа ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__row">
+    <p>Демо-проект для портфолио. MarketHub, его клиенты, заказы и операторы вымышлены.</p>
+    <div class="footer__links"><a href="../privacy/#ru">Политика конфиденциальности</a><nav class="langs" aria-label="Язык страницы"><a href="../en/" hreflang="en" lang="en" data-lang="en">EN</a><a href="../uk/" hreflang="uk" lang="uk" data-lang="uk">UK</a><a href="../ru/" hreflang="ru" lang="ru" aria-current="page" data-lang="ru">RU</a></nav></div>
+  </div>
+</footer>
+
+<dialog class="lightbox" aria-label="Экраны">
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="lb-btn lb-close" type="button" data-lb="close" aria-label="Закрыть">×</button>
+  <button class="lb-btn lb-prev" type="button" data-lb="prev" aria-label="Предыдущий экран">‹</button>
+  <button class="lb-btn lb-next" type="button" data-lb="next" aria-label="Следующий экран">›</button>
+</dialog>
+</body>
+</html>
