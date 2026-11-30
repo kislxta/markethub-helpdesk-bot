@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MarketHub Support — Telegram-бот підтримки з панеллю оператора · Кейс</title>
+<meta name="description" content="Кейс: Telegram-бот підтримки для онлайн-маркетплейсу. Відповіді з довідки (з нейромережею за бажанням), тікети з автопризначенням вільним операторам, жива веб-панель, оцінки, метрики та вивантаження в Excel. Три мови.">
+<link rel="canonical" href="https://kislxta.github.io/markethub-helpdesk-bot/uk/">
+<link rel="alternate" hreflang="en" href="https://kislxta.github.io/markethub-helpdesk-bot/en/">
+<link rel="alternate" hreflang="uk" href="https://kislxta.github.io/markethub-helpdesk-bot/uk/">
+<link rel="alternate" hreflang="ru" href="https://kislxta.github.io/markethub-helpdesk-bot/ru/">
+<link rel="alternate" hreflang="x-default" href="https://kislxta.github.io/markethub-helpdesk-bot/en/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MarketHub Support — Telegram-бот підтримки з панеллю оператора · Кейс">
+<meta property="og:description" content="Кейс: Telegram-бот підтримки для онлайн-маркетплейсу. Відповіді з довідки (з нейромережею за бажанням), тікети з автопризначенням вільним операторам, жива веб-панель, оцінки, метрики та вивантаження в Excel. Три мови.">
+<meta property="og:url" content="https://kislxta.github.io/markethub-helpdesk-bot/uk/">
+<meta property="og:image" content="https://kislxta.github.io/markethub-helpdesk-bot/assets/media/uk/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="uk_UA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#EAF3FC">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Перейти до змісту</a>
+<div class="bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+<header class="header">
+  <div class="wrap header__row">
+    <a class="logo" href="./" aria-label="MarketHub Support"><img src="../assets/favicon.svg" width="36" height="36" alt=""><span>Market<i>Hub</i> <small>Support</small></span></a>
+    <nav class="nav"><ul><li><a href="#task">Задача</a></li><li><a href="#solution">Рішення</a></li><li><a href="#demo">Демо</a></li><li><a href="#flow">Як це працює</a></li><li><a href="#architecture">Архітектура</a></li><li><a href="#result">Результат</a></li></ul></nav>
+    <nav class="langs" aria-label="Мова сторінки"><a href="../en/" hreflang="en" lang="en" data-lang="en">EN</a><a href="../uk/" hreflang="uk" lang="uk" aria-current="page" data-lang="uk">UK</a><a href="../ru/" hreflang="ru" lang="ru" data-lang="ru">RU</a></nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow">Кейс · Python · aiogram 3 · FastAPI</p>
+        <h1>Підтримка клієнтів у Telegram: миттєві відповіді й тікети для операторів</h1>
+        <p class="lead">Бот одразу відповідає на типові питання з довідки, а нейромережа за бажанням формулює відповідь. Усе інше стає тікетом для вільного оператора у веб-панелі. Оператор відповідає з браузера, клієнт лишається в Telegram, а керівник бачить оцінки й метрики та вивантажує їх в Excel.</p>
+        <div class="cta">
+          <a class="btn btn--primary" href="#demo">▶ Дивитися демо</a>
+          <a class="btn btn--ghost" href="#flow">Шлях звернення</a>
+          <a class="btn btn--contact" href="https://www.upwork.com/freelancers/~0134814cbc7f4d87c8" target="_blank" rel="noopener">Зв’язатися для замовлення ↗</a>
+        </div>
+        <dl class="facts"><div><dt>3</dt><dd>мови: EN, UK, RU</dd></div><div><dt>1</dt><dd>тікет на оператора одночасно</dd></div><div><dt>4</dt><dd>провайдери нейромереж або жодного</dd></div><div><dt>135</dt><dd>автотестів</dd></div></dl>
+      </div>
+      <figure class="hero__media">
+        <div class="device">
+          <video class="hero__video" src="../assets/media/uk/hero-loop.mp4" poster="../assets/media/uk/hero-poster.webp" width="720" height="900"
+            autoplay muted loop playsinline preload="metadata" controlslist="nodownload" disablepictureinpicture aria-label="Короткий фрагмент демо-ролика: новий тікет автоматично отримує вільний оператор"></video>
+        </div>
+        <figcaption class="badge">Демо-проєкт: MarketHub і його клієнти вигадані</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="task" aria-labelledby="task-title">
+    <div class="wrap split">
+      <div>
+        <h2 id="task-title"><span class="num">1</span>Задача</h2>
+        <p class="lead">MarketHub — онлайн-маркетплейс. Більшість питань у підтримку повторюються (доставка, повернення, оплата), решта губилася між операторами, а керівник не бачив, як швидко і як якісно допомагають клієнтам.</p>
+      </div>
+      <ul class="checks"><li>Одразу відповідати на типові питання, цілодобово й мовою клієнта.</li><li>Усе інше передавати людині й нічого не губити: одна черга, спершу найстаріші, перевідкриті звернення з пріоритетом.</li><li>Давати оператору один тікет за раз і автоматично переходити до наступного вільного.</li><li>Дати операторам працювати в браузері з історією, шаблонами, файлами й голосовими, не роздаючи особисті акаунти.</li><li>Показувати статус замовлення за номером без оператора.</li><li>Збирати оцінки й одразу повідомляти адміну про погані.</li><li>Дати керівнику метрики й вивантаження в Excel.</li><li>Працювати англійською, українською та російською.</li></ul>
+    </div>
+  </section>
+
+  <section class="section" id="solution" aria-labelledby="solution-title">
+    <div class="wrap">
+      <h2 id="solution-title"><span class="num">2</span>Рішення</h2>
+      <p class="lead narrow">Telegram-бот і веб-панель в одному процесі на Python. Логіка живе в ядрі, яке нічого не знає ні про Telegram, ні про веб, тож інший месенджер підключається до тієї самої черги.</p>
+      <div class="features"><article class="feature"><span class="feature__icon" aria-hidden="true">🔎</span><h3>Пошук по довідці</h3><p>27 статей трьома мовами. Пошук розуміє словоформи й одруківки та дає рідкісним словам більшу вагу. Якщо збіг слабкий, бот не вгадує, а пропонує оператора.</p></article><article class="feature"><span class="feature__icon" aria-hidden="true">✨</span><h3>Нейромережа на короткому повідку</h3><p>Claude, OpenAI, Gemini або локальна модель Ollama формулює відповідь, але лише зі знайденої статті. Інструкції, сховані в повідомленні клієнта, ігноруються, і це перевіряє тест. Без ключа бот надсилає саму статтю.</p></article><article class="feature"><span class="feature__icon" aria-hidden="true">🎫</span><h3>Тікети й черга</h3><p>Один тікет на оператора, спершу найстаріші, перевідкриті з пріоритетом. Якщо оператор не відкриває новий тікет 2 хвилини, тікет іде далі, а оператор стає на перерву.</p></article><article class="feature"><span class="feature__icon" aria-hidden="true">🖥️</span><h3>Панель оператора</h3><p>Живе оновлення через WebSocket: звук, сповіщення браузера й лічильник на вкладці. Шаблон вставляється в поле відповіді й надсилається лише після правки. Фото, файли, голосові й кружки відкриваються просто в панелі.</p></article><article class="feature"><span class="feature__icon" aria-hidden="true">☕</span><h3>Статуси операторів</h3><p>Онлайн, Перерва, Офлайн. Перемикання під час тікета спрацьовує після відповіді, тож жоден клієнт не лишається на півдорозі. «Чекає клієнта» звільняє оператора для наступного тікета.</p></article><article class="feature"><span class="feature__icon" aria-hidden="true">📊</span><h3>Адмінка</h3><p>Перша відповідь, час вирішення, оцінки, частка вирішених ботом, навантаження на операторів і питання, яких немає в довідці. Вивантаження в Excel, сигнали про низькі оцінки, FAQ, шаблони й налаштування.</p></article></div>
+      <h3 class="sub">Екрани</h3>
+      <p class="muted">Сцени з демо-ролика з вигаданими даними. Натисніть на екран, щоб збільшити.</p>
+      <ul class="shots"><li><button class="shot" type="button" data-full="../assets/media/uk/01-faq.webp" data-caption="Відповідь із довідки за секунди" aria-label="Збільшити: Відповідь із довідки за секунди"><img src="../assets/media/uk/01-faq-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="Відповідь із довідки за секунди"></button><p>Відповідь із довідки за секунди</p></li><li><button class="shot" type="button" data-full="../assets/media/uk/02-ticket-assigned.webp" data-caption="Немає в довідці: тікет, автоматично призначений вільному оператору" aria-label="Збільшити: Немає в довідці: тікет, автоматично призначений вільному оператору"><img src="../assets/media/uk/02-ticket-assigned-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="Немає в довідці: тікет, автоматично призначений вільному оператору"></button><p>Немає в довідці: тікет, автоматично призначений вільному оператору</p></li><li><button class="shot" type="button" data-full="../assets/media/uk/03-template.webp" data-caption="Шаблон вставляється в поле, редагується й надсилається" aria-label="Збільшити: Шаблон вставляється в поле, редагується й надсилається"><img src="../assets/media/uk/03-template-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="Шаблон вставляється в поле, редагується й надсилається"></button><p>Шаблон вставляється в поле, редагується й надсилається</p></li><li><button class="shot" type="button" data-full="../assets/media/uk/04-next-operator.webp" data-caption="Наступний тікет — наступному вільному оператору" aria-label="Збільшити: Наступний тікет — наступному вільному оператору"><img src="../assets/media/uk/04-next-operator-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="Наступний тікет — наступному вільному оператору"></button><p>Наступний тікет — наступному вільному оператору</p></li><li><button class="shot" type="button" data-full="../assets/media/uk/05-order-status.webp" data-caption="Статус замовлення за номером, без оператора" aria-label="Збільшити: Статус замовлення за номером, без оператора"><img src="../assets/media/uk/05-order-status-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="Статус замовлення за номером, без оператора"></button><p>Статус замовлення за номером, без оператора</p></li><li><button class="shot" type="button" data-full="../assets/media/uk/06-low-rating.webp" data-caption="Оцінка 1–2 одразу приходить адміну" aria-label="Збільшити: Оцінка 1–2 одразу приходить адміну"><img src="../assets/media/uk/06-low-rating-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="Оцінка 1–2 одразу приходить адміну"></button><p>Оцінка 1–2 одразу приходить адміну</p></li><li><button class="shot" type="button" data-full="../assets/media/uk/07-metrics.webp" data-caption="Метрики підтримки й вивантаження в .xlsx" aria-label="Збільшити: Метрики підтримки й вивантаження в .xlsx"><img src="../assets/media/uk/07-metrics-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="Метрики підтримки й вивантаження в .xlsx"></button><p>Метрики підтримки й вивантаження в .xlsx</p></li><li><button class="shot" type="button" data-full="../assets/media/uk/08-end-card.webp" data-caption="Telegram → довідка + нейромережа → черга → оператор" aria-label="Збільшити: Telegram → довідка + нейромережа → черга → оператор"><img src="../assets/media/uk/08-end-card-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="Telegram → довідка + нейромережа → черга → оператор"></button><p>Telegram → довідка + нейромережа → черга → оператор</p></li></ul>
+      <h3 class="sub">Робочий інтерфейс</h3>
+      <p class="muted">Кадри з запису екрана працюючого бота й панелі (темна тема Telegram). Особисті дані тестувальника розмиті.</p>
+      <ul class="shots shots--real"><li><button class="shot shot--real" type="button" data-full="../assets/media/real/telegram-chat.webp" data-caption="Чат клієнта в Telegram" aria-label="Збільшити: Чат клієнта в Telegram"><img src="../assets/media/real/telegram-chat-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="Чат клієнта в Telegram"></button><p>Чат клієнта в Telegram</p></li><li><button class="shot shot--real" type="button" data-full="../assets/media/real/desk-operator.webp" data-caption="Панель оператора: тікет, історія і стаття, яку знайшов бот" aria-label="Збільшити: Панель оператора: тікет, історія і стаття, яку знайшов бот"><img src="../assets/media/real/desk-operator-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="Панель оператора: тікет, історія і стаття, яку знайшов бот"></button><p>Панель оператора: тікет, історія і стаття, яку знайшов бот</p></li><li><button class="shot shot--real" type="button" data-full="../assets/media/real/admin-metrics.webp" data-caption="Адмінка: метрики за два тижні" aria-label="Збільшити: Адмінка: метрики за два тижні"><img src="../assets/media/real/admin-metrics-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="Адмінка: метрики за два тижні"></button><p>Адмінка: метрики за два тижні</p></li><li><button class="shot shot--real" type="button" data-full="../assets/media/real/xlsx-export.webp" data-caption="Вивантаження .xlsx: зведення, дні, оцінки, оператори" aria-label="Збільшити: Вивантаження .xlsx: зведення, дні, оцінки, оператори"><img src="../assets/media/real/xlsx-export-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="Вивантаження .xlsx: зведення, дні, оцінки, оператори"></button><p>Вивантаження .xlsx: зведення, дні, оцінки, оператори</p></li></ul>
+    </div>
+  </section>
+
+  <section class="section" id="demo" aria-labelledby="demo-title">
+    <div class="wrap">
+      <h2 id="demo-title"><span class="num">▶</span>Демо-ролик</h2>
+      <p class="lead narrow">50 секунд: два питання клієнта, два оператори, оцінка й метрики. Анімація зроблена за записом екрана працюючого бота.</p>
+      <div class="player">
+        <video controls controlslist="nodownload noplaybackrate" disablepictureinpicture preload="none" playsinline poster="../assets/media/uk/poster.webp" width="1920" height="1080" aria-label="Демо-ролик бота підтримки MarketHub, 16:9">
+          <source src="../assets/media/uk/promo-16x9.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="flow" aria-labelledby="flow-title">
+    <div class="wrap">
+      <h2 id="flow-title"><span class="num">3</span>Шлях звернення</h2>
+      <p class="lead narrow">Клієнт → бот → довідка або нейромережа → черга → оператор. Кожен крок спершу зберігається в базі.</p>
+      <ol class="flow"><li><span class="flow__icon" aria-hidden="true">🙋</span><h3>Клієнт</h3><p>Пише боту в Telegram: питання, фото, голосове або номер замовлення.</p></li><li><span class="flow__icon" aria-hidden="true">🔎</span><h3>Довідка</h3><p>Пошук по статтях мовою клієнта. Упевнений збіг — відповідь із кнопками «Допомогло» і «Покликати оператора».</p></li><li><span class="flow__icon" aria-hidden="true">✨</span><h3>Нейромережа, якщо ввімкнена</h3><p>Перетворює статтю на відповідь. Вимкнена, немає ключа або помилка — бот надсилає текст статті.</p></li><li><span class="flow__icon" aria-hidden="true">📥</span><h3>Черга</h3><p>Немає відповіді — є тікет. Спершу найстаріші, перевідкриті й повернуті з пріоритетом.</p></li><li><span class="flow__icon" aria-hidden="true">🧑‍💻</span><h3>Оператор</h3><p>Отримує по одному тікету у веб-панелі й відповідає під псевдонімом. Клієнт читає відповідь у Telegram.</p></li><li><span class="flow__icon" aria-hidden="true">⭐</span><h3>Оцінка</h3><p>Після закриття: від 1 до 5. Оцінка 1 або 2 приходить адміну, а «Залишилися питання» перевідкриває тікет із пріоритетом.</p></li></ol>
+    </div>
+  </section>
+
+  <section class="section" id="architecture" aria-labelledby="arch-title">
+    <div class="wrap">
+      <h2 id="arch-title"><span class="num">4</span>Архітектура</h2>
+      <p class="lead narrow">Telegram і веб-панель — лише адаптери. Тікети, черга, статуси, пошук, нейромережа й правила доступу живуть у ядрі, тож інший месенджер підключається до тієї самої черги.</p>
+      <div class="arch">
+        <div class="arch__col"><div class="node node--tg"><strong>Telegram</strong><span>клієнти</span></div><div class="node node--web"><strong>Браузер</strong><span>оператори й адмін</span></div></div>
+        <div class="arrow" aria-hidden="true"></div>
+        <div class="arch__col"><div class="node "><strong>Адаптер Telegram</strong><span>aiogram 3: меню, файли з лімітами, чат тікета, оцінки</span></div><div class="node "><strong>Веб-панель</strong><span>FastAPI + WebSocket: робоче місце, адмінка, вхід</span></div><div class="node "><strong>Планувальник</strong><span>APScheduler: таймаути тікетів, автозакриття через 24 год, строк зберігання даних</span></div><div class="node node--next"><strong>Інший месенджер</strong><span>новий адаптер каналу, те саме ядро</span></div></div>
+        <div class="arrow" aria-hidden="true"></div>
+        <div class="arch__col"><div class="node node--core"><strong>Ядро</strong>
+          <em>без імпортів aiogram і FastAPI</em><ul><li>пошук по довідці</li><li>захист нейромережі</li><li>тікети</li><li>черга</li><li>статуси операторів</li><li>оцінки</li><li>метрики</li><li>переклади</li></ul></div></div>
+        <div class="arrow" aria-hidden="true"></div>
+        <div class="arch__col arch__col--two"><div class="node node--db"><strong>SQLite / PostgreSQL</strong><span>тікети, повідомлення, файли, історія, налаштування · міграції Alembic</span></div><div class="node node--llm"><strong>Провайдер нейромережі</strong><span>Claude, OpenAI, Gemini, Ollama або вимкнено</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="security" aria-labelledby="sec-title">
+    <div class="wrap split">
+      <div>
+        <h2 id="sec-title"><span class="num">5</span>Безпека і дані</h2>
+        <p class="lead"><a href="../privacy/#uk">Політика конфіденційності →</a></p>
+      </div>
+      <ul class="checks checks--lock"><li>Паролі операторів зберігаються хешем argon2, сесії мають строк дії, у кожній формі є CSRF-токен.</li><li>Панель слухає лише 127.0.0.1, а файли віддаються тільки операторам, які увійшли в систему.</li><li>Текст клієнта екранується всюди й передається нейромережі між роздільниками як дані, а не як інструкції.</li><li>Оператори бачать ім’я та мову клієнта, але не його Telegram ID, і відповідають під псевдонімом.</li><li>Усі запити до бази йдуть через SQLAlchemy з параметрами, а тест перевіряє, що сирий SQL із введення не будується.</li><li>Дані клієнта видаляються автоматично через 365 днів без повідомлень, а адмін може видалити їх на запит.</li><li>До 8 файлів по 10 МБ. Токен і ключі зберігаються в .env і ніколи не потрапляють у логи.</li></ul>
+    </div>
+  </section>
+
+  <section class="section" id="result" aria-labelledby="result-title">
+    <div class="wrap">
+      <h2 id="result-title"><span class="num">6</span>Результат</h2>
+      <p class="lead narrow">Типові питання закриваються без людини. Усе інше отримує номер, відповідального оператора й оцінку, а керівник бачить усе в одній панелі.</p>
+      <dl class="stats"><div class="stat"><dt>2 хв</dt><dd>щоб відкрити новий тікет, інакше він іде наступному вільному оператору</dd></div><div class="stat"><dt>1</dt><dd>тікет на оператора: ніхто не перевантажений, ніщо не чекає непомітно</dd></div><div class="stat"><dt>135</dt><dd>автотестів: пошук, захист нейромережі, черга, статуси, доступ</dd></div><div class="stat"><dt>0 ключів</dt><dd>потрібно для старту: без нейромережі бот надсилає саму статтю</dd></div></dl>
+      <h3 class="sub">Стек</h3>
+      <ul class="chips"><li>Python 3.12</li><li>aiogram 3</li><li>FastAPI</li><li>WebSocket</li><li>SQLAlchemy 2 (async)</li><li>SQLite / PostgreSQL</li><li>Alembic</li><li>APScheduler</li><li>Claude · OpenAI · Gemini · Ollama</li><li>rapidfuzz + pymorphy3</li><li>openpyxl</li><li>argon2</li><li>pytest</li><li>Telegram Bot API</li></ul>
+      <div class="order">
+        <div><h3>Потрібна така підтримка для вашого магазину чи сервісу?</h3><p>Бот із довідкою, тікетами й панеллю оператора: для інтернет-магазинів, служб доставки, SaaS чи будь-якого бізнесу, що відповідає клієнтам у Telegram.</p></div>
+        <a class="btn btn--primary" href="https://www.upwork.com/freelancers/~0134814cbc7f4d87c8" target="_blank" rel="noopener">Зв’язатися для замовлення ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__row">
+    <p>Демо-проєкт для портфоліо. MarketHub, його клієнти, замовлення й оператори вигадані.</p>
+    <div class="footer__links"><a href="../privacy/#uk">Політика конфіденційності</a><nav class="langs" aria-label="Мова сторінки"><a href="../en/" hreflang="en" lang="en" data-lang="en">EN</a><a href="../uk/" hreflang="uk" lang="uk" aria-current="page" data-lang="uk">UK</a><a href="../ru/" hreflang="ru" lang="ru" data-lang="ru">RU</a></nav></div>
+  </div>
+</footer>
+
+<dialog class="lightbox" aria-label="Екрани">
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="lb-btn lb-close" type="button" data-lb="close" aria-label="Закрити">×</button>
+  <button class="lb-btn lb-prev" type="button" data-lb="prev" aria-label="Попередній екран">‹</button>
+  <button class="lb-btn lb-next" type="button" data-lb="next" aria-label="Наступний екран">›</button>
+</dialog>
+</body>
+</html>
